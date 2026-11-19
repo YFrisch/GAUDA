@@ -1,0 +1,7 @@
+components:
+  - ../../data/cholecseg8k.yaml
+  - ../../model/image_vqgan.yaml
+  - ../../train/vqgan.yaml
+name: cholecseg8k_image_vqgan
+trainer: image_vqgan
+

@@ -1,0 +1,12 @@
+components:
+  - ../../data/cholecseg8k.yaml
+  - ../../model/phiseg.yaml
+  - ../../train/phiseg.yaml
+name: cholecseg8k_phiseg_adaptive_sampling_augmentation
+trainer: phiseg
+data:
+  normalization: [0.5, 0.5]
+training:
+  strategy: adaptive_sampling
+  augmentation: true
+

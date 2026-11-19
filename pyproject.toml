@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=65", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gauda"
+version = "0.1.0"
+description = "Generative Adaptive Uncertainty-guided Diffusion-based Augmentation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "Yannik Frisch"}]
+dependencies = [
+    "torch~=2.2.0",
+    "torchvision~=0.17.0",
+    "numpy~=1.26.4",
+    "albumentations~=1.3.0",
+    "einops~=0.6.1",
+    "matplotlib~=3.8.0",
+    "pandas>=2.1,<3",
+    "natsort>=8.4,<9",
+    "jpeg4py>=0.1.4,<1",
+    "PyYAML~=6.0",
+    "torchmetrics~=1.3.0",
+    "torch-fidelity~=0.3.0",
+    "tensorboard~=2.16.0",
+    "tqdm~=4.65.0",
+    "Pillow~=10.2.0",
+    "revtorch~=0.2.4",
+    "sds-playground @ git+https://github.com/MECLabTUDA/SDS_Playground.git",
+]
+
+[project.scripts]
+gauda-train = "scripts.train:main"
+gauda-eval-generation = "scripts.eval_generation:main"
+gauda-eval-segmentation = "scripts.eval_segmentation:main"
+
+[tool.setuptools]
+packages = ["gauda", "gauda.models", "gauda.trainers", "gauda.factories", "gauda.utils", "scripts"]

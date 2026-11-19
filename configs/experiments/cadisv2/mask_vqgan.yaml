@@ -1,0 +1,7 @@
+components:
+  - ../../data/cadisv2.yaml
+  - ../../model/mask_vqgan.yaml
+  - ../../train/vqgan.yaml
+name: cadisv2_mask_vqgan
+trainer: mask_vqgan
+

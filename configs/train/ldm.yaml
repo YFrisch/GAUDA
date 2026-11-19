@@ -1,0 +1,22 @@
+training:
+  epochs: 5000
+  steps_per_epoch: -1
+  learning_rate: 0.000003
+  optimizer: AdamW
+  betas: [0.5, 0.999]
+  epsilon: 0.000001
+  weight_decay: 0.0
+  gradient_clip: 0.1
+  scheduler:
+    type: polynomial
+    power: 0.2
+  validation_interval: 50
+  amp: true
+  strategy: default
+  augmentation: false
+  loader:
+    batch_size: 80
+    validation_batch_size: 80
+    workers: 16
+    pin_memory: false
+

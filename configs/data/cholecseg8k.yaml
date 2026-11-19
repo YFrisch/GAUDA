@@ -1,0 +1,8 @@
+data:
+  name: cholecseg8k
+  root: null
+  image_size: [128, 128]
+  normalization: [0.0, 1.0]
+  generative_num_classes: 13
+  ignore_index: null
+

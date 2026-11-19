@@ -1,0 +1,17 @@
+model:
+  type: denoising_unet
+  channels: 224
+  channel_multipliers: [1, 2, 4, 6]
+  residual_blocks: 2
+  attention_resolutions: [16, 8, 4]
+  attention_type: MHSA
+  attention_heads: 64
+  normalization: AdaGN
+  conditioning: CFG_Basic
+  dropout: 0.0
+  residual_scaling: false
+  ema_decay: 0.999
+  autoencoders:
+    image: null
+    mask: null
+

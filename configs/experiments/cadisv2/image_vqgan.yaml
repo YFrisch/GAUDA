@@ -1,0 +1,7 @@
+components:
+  - ../../data/cadisv2.yaml
+  - ../../model/image_vqgan.yaml
+  - ../../train/vqgan.yaml
+name: cadisv2_image_vqgan
+trainer: image_vqgan
+

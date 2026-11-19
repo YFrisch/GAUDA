@@ -1,0 +1,14 @@
+components:
+  - ../../data/cholecseg8k.yaml
+  - ../../model/phiseg.yaml
+  - ../../train/phiseg.yaml
+name: cholecseg8k_phiseg_gauda_augmentation
+trainer: phiseg
+data:
+  normalization: [0.5, 0.5]
+training:
+  strategy: gauda
+  augmentation: true
+gauda:
+  ldm_checkpoint: checkpoints/cholecseg8k/joint_ldm.pt
+

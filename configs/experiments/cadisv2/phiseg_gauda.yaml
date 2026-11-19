@@ -1,0 +1,13 @@
+components:
+  - ../../data/cadisv2.yaml
+  - ../../model/phiseg.yaml
+  - ../../train/phiseg.yaml
+name: cadisv2_phiseg_gauda
+trainer: phiseg
+data:
+  normalization: [0.5, 0.5]
+training:
+  strategy: gauda
+gauda:
+  ldm_checkpoint: checkpoints/cadisv2/joint_ldm.pt
+

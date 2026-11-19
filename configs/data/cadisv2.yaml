@@ -1,0 +1,10 @@
+data:
+  name: cadisv2
+  root: null
+  image_size: [128, 128]
+  normalization: [0.0, 1.0]
+  experiment_id: 2
+  filter_mislabeled: true
+  generative_num_classes: 18
+  ignore_index: 255
+

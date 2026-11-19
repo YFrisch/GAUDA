@@ -1,0 +1,12 @@
+components:
+  - ../../data/cholecseg8k.yaml
+  - ../../model/joint_ldm.yaml
+  - ../../diffusion/ddpm.yaml
+  - ../../train/ldm.yaml
+name: cholecseg8k_joint_ldm
+trainer: joint_ldm
+model:
+  autoencoders:
+    image: checkpoints/cholecseg8k/image_vqgan.pt
+    mask: checkpoints/cholecseg8k/mask_vqgan.pt
+

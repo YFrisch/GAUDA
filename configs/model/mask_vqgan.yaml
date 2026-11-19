@@ -1,0 +1,18 @@
+model:
+  type: vqgan
+  channels: 128
+  channel_multipliers: [1, 2, 4]
+  attention_resolutions: [64]
+  encoder_residual_blocks: 2
+  decoder_residual_blocks: 3
+  latent_channels: 3
+  embedding_dim: 4
+  codebook_size: 8192
+  discriminator_layers: 3
+  discriminator_channels: 128
+  dropout: 0.0
+  discriminator_start: 0
+  discriminator_factor: 0.75
+  codebook_weight: 1.0
+  mask_reconstruction_weight: 1.0
+

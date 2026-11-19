@@ -1,0 +1,12 @@
+components:
+  - ../../data/cadisv2.yaml
+  - ../../model/joint_ldm.yaml
+  - ../../diffusion/ddpm.yaml
+  - ../../train/ldm.yaml
+name: cadisv2_joint_ldm
+trainer: joint_ldm
+model:
+  autoencoders:
+    image: checkpoints/cadisv2/image_vqgan.pt
+    mask: checkpoints/cadisv2/mask_vqgan.pt
+

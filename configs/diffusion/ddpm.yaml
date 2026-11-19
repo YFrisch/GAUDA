@@ -1,0 +1,9 @@
+diffusion:
+  type: ddpm
+  beta_schedule: linear_ldm
+  beta_start: 0.00085
+  beta_end: 0.012
+  steps: 1000
+  conditioning: CFG_Basic
+  condition_dropout: 0.2
+  guidance_scale: 3.0

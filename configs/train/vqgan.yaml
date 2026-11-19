@@ -1,0 +1,21 @@
+training:
+  epochs: 500
+  learning_rate: 0.00005
+  optimizer: AdamW
+  betas: [0.5, 0.999]
+  epsilon: 0.00000001
+  weight_decay: 0.00001
+  gradient_clip: 1.0
+  scheduler:
+    type: exponential
+    factor: 0.99
+  validation_interval: 5
+  amp: false
+  strategy: default
+  augmentation: false
+  loader:
+    batch_size: 16
+    validation_batch_size: 16
+    workers: 16
+    pin_memory: false
+

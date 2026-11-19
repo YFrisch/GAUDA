@@ -1,0 +1,11 @@
+components:
+  - ../../data/cadisv2.yaml
+  - ../../model/phiseg.yaml
+  - ../../train/phiseg.yaml
+name: cadisv2_phiseg_adaptive_sampling
+trainer: phiseg
+data:
+  normalization: [0.5, 0.5]
+training:
+  strategy: adaptive_sampling
+
