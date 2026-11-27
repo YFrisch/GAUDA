@@ -21,6 +21,34 @@ def convert_batch_to_onehot(
     return onehot * valid.unsqueeze(1)
 
 
+def classwise_dice(
+    intersections: torch.Tensor,
+    prediction_sizes: torch.Tensor,
+    target_sizes: torch.Tensor,
+) -> torch.Tensor:
+    """Calculate Dice per class, leaving unsupported classes undefined.
+
+    A class absent from both predictions and targets has no measurable Dice
+    score. Returning NaN lets callers exclude it with ``torch.nanmean`` rather
+    than treating the class as either perfectly or incorrectly segmented.
+    """
+    support = prediction_sizes + target_sizes
+    dtype = (
+        intersections.dtype if intersections.is_floating_point() else torch.float32
+    )
+    dice = torch.full(
+        intersections.shape,
+        torch.nan,
+        dtype=dtype,
+        device=intersections.device,
+    )
+    present = support > 0
+    dice[present] = (
+        2 * intersections[present].to(dtype) / support[present].to(dtype)
+    )
+    return dice
+
+
 def stochastic_predictions(model, images: torch.Tensor, samples: int) -> torch.Tensor:
     """Draw independent PHiSeg prior predictions as ``(S, N, K, H, W)``."""
     if samples < 2:

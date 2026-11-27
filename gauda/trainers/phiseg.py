@@ -12,7 +12,11 @@ from gauda.trainers.base import Trainer
 from gauda.utils.adaptive_sampling import aggregate_sample_weights, calculate_class_weights
 from gauda.utils.checkpoint import save_checkpoint
 from gauda.utils.images import normalize
-from gauda.utils.phiseg import classwise_uncertainty, stochastic_predictions
+from gauda.utils.phiseg import (
+    classwise_dice,
+    classwise_uncertainty,
+    stochastic_predictions,
+)
 
 
 class PHiSegTrainer(Trainer):
@@ -99,9 +103,7 @@ class PHiSegTrainer(Trainer):
             uncertainty_sums += sums
             uncertainty_counts += counts
 
-        dice = (2 * intersections + 1e-6) / (
-            prediction_sizes + target_sizes + 1e-6
-        )
+        dice = classwise_dice(intersections, prediction_sizes, target_sizes)
         uncertainty = uncertainty_sums / uncertainty_counts.clamp_min(1)
         uncertainty[uncertainty_counts == 0] = torch.nan
         return {

@@ -13,21 +13,27 @@ def calculate_class_weights(dice_scores: torch.Tensor) -> torch.Tensor:
 
     Args:
         dice_scores (torch.Tensor): A tensor containing Dice scores for each class.
-                                    Expected shape is (num_classes,).
+                                    Expected shape is (num_classes,). NaN denotes
+                                    a class unsupported by validation data.
 
     Returns:
-        torch.Tensor: A tensor of normalized weights for each class. Higher weight for lower Dice score.
+        torch.Tensor: A tensor of normalized weights for each class. Higher weight
+                      for lower Dice score; unsupported classes receive zero weight.
     """
-    # Invert the Dice scores
-    inverted_scores = 1.0 - dice_scores
+    finite = torch.isfinite(dice_scores)
+    if not finite.any():
+        return torch.full_like(dice_scores, 1.0 / len(dice_scores))
 
-    # Normalize the inverted scores
+    # Unsupported classes carry no evidence of poor performance and therefore
+    # receive no adaptive-sampling weight.
+    inverted_scores = torch.zeros_like(dice_scores)
+    inverted_scores[finite] = (1.0 - dice_scores[finite]).clamp_min(0)
+
     denominator = inverted_scores.sum()
     if denominator <= 0:
-        return torch.full_like(inverted_scores, 1.0 / len(inverted_scores))
-    normalized_weights = inverted_scores / denominator
-
-    return normalized_weights
+        inverted_scores[finite] = 1.0 / finite.sum()
+        return inverted_scores
+    return inverted_scores / denominator
 
 
 def aggregate_sample_weights(class_weights: torch.Tensor, train_ds: Dataset) -> list[float]:

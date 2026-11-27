@@ -12,7 +12,11 @@ from tqdm import tqdm
 from gauda.factories.data import build_data, task_num_classes
 from gauda.factories.models import build_phiseg
 from gauda.utils.checkpoint import load_checkpoint
-from gauda.utils.phiseg import classwise_uncertainty, stochastic_predictions
+from gauda.utils.phiseg import (
+    classwise_dice,
+    classwise_uncertainty,
+    stochastic_predictions,
+)
 
 
 def parse_args():
@@ -103,7 +107,7 @@ def evaluate(args):
         uncertainty_sums += sums
         uncertainty_counts += counts
 
-    dice = (2 * intersections) / (prediction_sizes + target_sizes).clamp_min(1)
+    dice = classwise_dice(intersections, prediction_sizes, target_sizes)
     iou = intersections / unions.clamp_min(1)
     ap = average_precision.compute()
     uncertainty = uncertainty_sums / uncertainty_counts.clamp_min(1)
@@ -117,7 +121,7 @@ def evaluate(args):
         per_class.append({
             "id": index,
             "name": name,
-            "dice": dice[index].item(),
+            "dice": dice[index].item() if torch.isfinite(dice[index]) else None,
             "iou": iou[index].item(),
             "average_precision": (
                 ap[index].item() if torch.isfinite(ap[index]) else None
